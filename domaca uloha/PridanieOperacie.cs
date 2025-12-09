@@ -6,25 +6,22 @@ namespace domaca_uloha
 {
     internal class PridanieOperacie
     {
-        pridanieKontaktu pridanie_Kontaktu = new pridanieKontaktu();
+        
         Ukladanie_kontaktu ukladanie_Kontaktu = new Ukladanie_kontaktu();
         Extractfromfile extractfromfile = new Extractfromfile();
 
-        public void PridanieKontaktu()
+        public void PridanieKontaktu(pridanieKontaktu kontaktu)
 
         {
 
-            Console.WriteLine("zadaj path k suboru");
-
-            pridanie_Kontaktu.path = Console.ReadLine();
             Console.WriteLine("zadaj meno");
-            pridanie_Kontaktu.name = Console.ReadLine();
+            kontaktu.name = Console.ReadLine();
             Console.WriteLine("zadaj priezvisko");
-            pridanie_Kontaktu.surname = Console.ReadLine();
+          kontaktu.surname = Console.ReadLine();
             Console.WriteLine("zadaj adresu");
-            pridanie_Kontaktu.adess = Console.ReadLine();
+            kontaktu.adess = Console.ReadLine();
             Console.WriteLine("zadaj mail:");
-            pridanie_Kontaktu.mail = Console.ReadLine();
+            kontaktu.mail = Console.ReadLine();
             int cislo = 0;
             bool spravne = false;
 
@@ -44,12 +41,12 @@ namespace domaca_uloha
                 }
             }
 
-            pridanie_Kontaktu.phone_number = cislo;
+            kontaktu.phone_number = cislo;
 
 
 
-            ukladanie_Kontaktu.UlozKontaktDoFile(pridanie_Kontaktu);
-            extractfromfile.ExtractContact(pridanie_Kontaktu);
+            ukladanie_Kontaktu.UlozKontaktDoFile(kontaktu);
+            extractfromfile.ExtractContact( kontaktu);
         }
     }
 }

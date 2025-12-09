@@ -19,9 +19,12 @@ namespace domaca_uloha
             using (StreamWriter file = new StreamWriter(path, true)) // na toto osm pozeral ytb tutorial budem to potrebovat aj do polrocneho projektu
             {
                 file.WriteLine($"{meno};{priezvisko};{adresa}; {mail}; {phone_number}");
+
+                
                
 
             }
+            
 
 
 

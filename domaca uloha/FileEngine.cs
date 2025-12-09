@@ -5,37 +5,35 @@ using System.Text;
 namespace domaca_uloha
 {
 
-    internal class FileEngine
+    internal class FileEngine:pridanieKontaktu
     {
-        PridanieOperacie PridanieOperacie = new PridanieOperacie();
+        PridanieOperacie pridanieOperacie = new PridanieOperacie();
 
 
-        pridanieKontaktu pridanie_Kontaktu = new pridanieKontaktu();
+        
         Ukladanie_kontaktu ukladanie_Kontaktu = new Ukladanie_kontaktu();
         Extractfromfile extractfromfile = new Extractfromfile();
-        VypisKontaktov vypisKontaktov = new VypisKontaktov();
-        public void FileEngineStart()
+        
+        public void FileEngineStart(pridanieKontaktu pridanie_Kontaktu)
         {
-
-            Console.WriteLine("zadaj path k suboru");
-
-            pridanie_Kontaktu.path = Console.ReadLine();
-
-
-
-
-
+           
             Console.WriteLine("vyber ktoru operaciu chces pouzit");
-            Console.WriteLine("operacia c1: PRIDAJ KONTAKT\n 2: UKAZ VSETKY ULOZENE KONTAKTY\n 3: ABECEDNY ZOZNAM KONTAKTOV");
+            Console.WriteLine(" 1: PRIDAJ KONTAKT\n 2: UKAZ VSETKY ULOZENE KONTAKTY\n 3: ABECEDNY ZOZNAM KONTAKTOV");
             int operacia = int.Parse(Console.ReadLine());
 
             switch (operacia)
             {
                 case 1:
-                    PridanieOperacie.PridanieKontaktu();
+                    pridanieOperacie.PridanieKontaktu(pridanie_Kontaktu);
+                   
                     break;
                 case 2:
                     extractfromfile.ExtractContact(pridanie_Kontaktu);
+                   
+                    break;
+                    
+                case 3:
+                    Console.WriteLine("Tato Operacia este nebola pridana prosim skus to po update");
                     break;
 
             }
